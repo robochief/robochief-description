@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<robot name="robochief" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Include macros for inertia calculations -->
+  <xacro:include filename="$(find robochief_description)/urdf/functions/inertias.xacro" />
+
+  <!-- Colors -->
+  <material name="Black">
+    <color rgba="0.0 0.0 0.0 1.0" />
+  </material>
+
+  <material name="Grey">
+    <color rgba="0.5 0.5 0.5 1.0" />
+  </material>
+
+  <material name="Red">
+    <color rgba="0.8 0.0 0.0 1.0" />
+  </material>
+
+  <material name="White">
+    <color rgba="1.0 1.0 1.0 1.0" />
+  </material>
+
+  <material name="Blue">
+    <color rgba="0.0 0.0 0.8 1.0" />
+  </material>
+  <!-- Colors -->
+
+  <!-- All units in m-kg-s-radians unit system -->
+  <xacro:property name="M_PI" value="3.1415926535897931" />
+  <xacro:property name="M_PI_2" value="1.570796327" />
+  <xacro:property name="DEG_TO_RAD" value="0.017453293" />
+
+  <!-- Note: masses and inertias in this model are rough placeholders. RViz ignores
+       them and a Gazebo simulation is not planned. Measure before simulating. -->
+  <!-- Body dimensions. Placeholder cylinder until the Fusion 360 mesh is exported,
+       the wheels sit inside the body behind a protective cover -->
+  <xacro:property name="body_radius" value="0.22" /> <!-- in m, robot diameter is 440mm -->
+  <xacro:property name="body_height" value="0.1045" /> <!-- in m, body from bottom plate to top, top edge is at 117.5mm above ground incl. 13mm clearance -->
+  <xacro:property name="bottom_plate_ground_clearance" value="0.013" /> <!-- in m, bottom plate is 13mm above ground -->
+
+  <!-- Kiwi drive: 3 omni wheels (100mm diameter), 120 deg apart, front wheel at 0 deg
+       (x axis points forward, REP 103). Each wheel axle points radially outward.
+       Axle height above ground = bottom plate clearance (13mm) + mount height above plate (37mm)
+       = 50mm = wheel radius -->
+  <xacro:property name="wheel_mount_radius" value="0.195" /> <!-- in m, distance base_link center to wheel center -->
+  <xacro:property name="wheel_radius" value="0.05" /> <!-- in m -->
+  <xacro:property name="wheel_width" value="0.039" /> <!-- in m, incl. hub, from mesh export -->
+
+  <!-- base_link sits at wheel axle height -->
+  <xacro:property name="base_link_footprint_z_offset" value="${wheel_radius}" /> <!-- in m, height of base_link above ground -->
+  <!-- center of the body cylinder relative to base_link -->
+  <xacro:property name="body_position_z" value="${bottom_plate_ground_clearance + body_height/2 - base_link_footprint_z_offset}" />
+
+  <!-- Include Robochief parts (links and joints) -->
+  <xacro:include filename="$(find robochief_description)/urdf/parts/parts.xacro" />
+
+</robot>
