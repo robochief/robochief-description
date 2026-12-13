@@ -2,11 +2,11 @@
 <package format="3">
   <name>robochief_description</name>
   <version>0.0.1</version>
-  <description>URDF/Xacro description package for the Robochief robot</description>
+  <description>URDF/Xacro description package for the RoboChief robot</description>
 
-  <maintainer email="karol.roesner.98@gmail.com">robochief team</maintainer>
+  <maintainer email="karol.roesner@tu-dortmund.de">RoboChief team</maintainer>
 
-  <license>TODO</license>
+  <license>Apache-2.0</license>
 
   <url type="repository">https://github.com/robochief/robochief-description</url>
   <url type="bugtracker">https://github.com/robochief/robochief-description/issues</url>

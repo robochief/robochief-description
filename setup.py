@@ -1,3 +1,5 @@
+# Copyright 2026 TU Dortmund University
+# SPDX-License-Identifier: Apache-2.0
 import os
 from glob import glob
 
@@ -28,10 +30,10 @@ setup(
     install_requires=['setuptools'],
     zip_safe=True,
     url='https://github.com/robochief/robochief-description',
-    maintainer='robochief team',
-    maintainer_email='karol.roesner.98@gmail.com',
-    description='URDF/Xacro description package for the Robochief robot',
-    license='TODO',
+    maintainer='RoboChief team',
+    maintainer_email='karol.roesner@tu-dortmund.de',
+    description='URDF/Xacro description package for the RoboChief robot',
+    license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [],

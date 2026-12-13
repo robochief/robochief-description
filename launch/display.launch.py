@@ -1,3 +1,5 @@
+# Copyright 2026 TU Dortmund University
+# SPDX-License-Identifier: Apache-2.0
 """Convenience launch file for local development: robot_state_publisher +
 joint_state_publisher_gui + RViz with a preconfigured view.
 

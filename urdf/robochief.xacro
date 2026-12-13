@@ -52,7 +52,7 @@
   <!-- center of the body cylinder relative to base_link -->
   <xacro:property name="body_position_z" value="${bottom_plate_ground_clearance + body_height/2 - base_link_footprint_z_offset}" />
 
-  <!-- Include Robochief parts (links and joints) -->
+  <!-- Include RoboChief parts (links and joints) -->
   <xacro:include filename="$(find robochief_description)/urdf/parts/parts.xacro" />
 
 </robot>
